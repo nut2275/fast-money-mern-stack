@@ -1,0 +1,318 @@
+body {
+  margin: 0;
+  font-family: 'Kanit', sans-serif; /* แนะนำให้หา Font ไทยสวยๆ มาใส่ */
+  background-color: #f0f2f5;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+.container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+}
+
+.card {
+  background: #e6eaff; /* สีพื้นหลังการ์ดตามรูป */
+  padding: 2rem 3rem;
+  border-radius: 20px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  width: 400px;
+  text-align: center;
+}
+
+.title {
+  color: #0033cc;
+  font-size: 2rem;
+  margin-bottom: 2rem;
+  font-weight: bold;
+}
+
+.form-group {
+  margin-bottom: 1.5rem;
+  text-align: left;
+}
+
+.form-group label {
+  display: block;
+  color: #0033cc;
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+}
+
+input {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #0033cc;
+  border-radius: 30px; /* ขอบมน */
+  font-size: 1rem;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.btn-primary {
+  width: 100%;
+  padding: 12px;
+  background-color: #0044cc;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 1.2rem;
+  cursor: pointer;
+  font-weight: bold;
+  margin-top: 1rem;
+}
+
+.btn-primary:hover {
+  background-color: #003399;
+}
+
+.error {
+  color: red;
+  margin-bottom: 1rem;
+}
+
+.footer-text {
+  margin-top: 1.5rem;
+  color: #333;
+}
+
+.link {
+  color: #0033cc;
+  font-weight: bold;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+
+
+
+
+/* --- Auth Pages (Login / Register) --- */
+.auth-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+  background: linear-gradient(135deg, #1565c0 0%, #42a5f5 100%); /* ธีมน้ำเงิน */
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.auth-card {
+  background: white;
+  padding: 40px;
+  border-radius: 24px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+  width: 100%;
+  max-width: 400px; /* ค่าเริ่มต้นสำหรับมือถือ */
+  position: relative;
+  transition: max-width 0.3s ease;
+}
+
+/* 🟢 (เพิ่มใหม่) ส่วนรูปภาพ/Branding: ซ่อนในมือถือ */
+.auth-visual {
+  display: none; 
+}
+
+/* 🟢 (เพิ่มใหม่) ส่วนฟอร์ม: ในมือถือให้กว้างเต็ม */
+.auth-form-section {
+  width: 100%;
+}
+
+.auth-header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.auth-title {
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: #0d47a1;
+  margin: 0;
+}
+
+.auth-subtitle {
+  color: #1976d2;
+  margin-top: 5px;
+}
+
+/* --- Form Layout --- */
+.auth-form {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-label {
+  margin-bottom: 8px;
+  color: #1565c0;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.form-input {
+  width: 100%;
+  padding: 12px 15px;
+  border-radius: 12px;
+  border: 2px solid #e3f2fd;
+  font-size: 1rem;
+  outline: none;
+  background: #f8fbff;
+  transition: border-color 0.2s;
+  box-sizing: border-box; 
+  
+  /* แก้ปัญหาตัวหนังสือขาว */
+  color: #1a237e; 
+  font-weight: 600; 
+}
+
+.form-input::placeholder {
+  color: #90caf9; 
+  font-weight: 400;
+}
+
+.form-input:focus {
+  border-color: #1565c0;
+  background: white;
+  color: #0d47a1;
+}
+
+.btn-primary {
+  width: 100%;
+  padding: 15px;
+  border-radius: 12px;
+  border: none;
+  background: linear-gradient(to right, #1565c0, #0d47a1);
+  color: white;
+  font-size: 1.1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: transform 0.1s;
+  box-shadow: 0 5px 15px rgba(13, 71, 161, 0.3);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+}
+
+.btn-primary:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* 🟢 --- Responsive for Desktop (จอคอม) --- 🟢 */
+/* ส่วนนี้คือส่วนสำคัญที่ทำให้แบ่งครึ่งหน้าจอครับ */
+@media (min-width: 768px) {
+  
+  /* 1. ขยายการ์ดให้กว้างและใช้ Flexbox แบ่งซ้ายขวา */
+  .auth-card.login-mode,
+  .auth-card.register-mode {
+    max-width: 1000px; /* กว้างสะใจ */
+    display: flex;
+    padding: 0; 
+    overflow: hidden;
+    min-height: 600px;
+  }
+
+  /* 2. ฝั่งซ้าย: Branding (โชว์เมื่อจอใหญ่) */
+  .auth-visual {
+    display: flex;
+    flex: 1; /* กินพื้นที่ 50% */
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #0d47a1 0%, #1976d2 100%);
+    color: white;
+    padding: 40px;
+    text-align: center;
+    position: relative;
+  }
+
+  /* 3. ฝั่งขวา: ฟอร์ม */
+  .auth-form-section {
+    flex: 1.2; /* ให้พื้นที่ฟอร์มเยอะกว่ารูปนิดนึง */
+    padding: 50px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  /* 4. เฉพาะหน้า Register: จัด Input เป็น 2 คอลัมน์ */
+  .auth-card.register-mode .auth-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  /* 5. บังคับให้บางช่องกว้างเต็มแถว (เช่น อีเมล) */
+  .col-span-full {
+    grid-column: span 2;
+  }
+}
+
+
+
+
+/* --- Login Page Specifics (Split Layout) --- */
+
+/* ส่วนรูปภาพ/Branding (ซ่อนในมือถือ) */
+.auth-visual {
+  display: none; 
+}
+
+/* ส่วนฟอร์ม (ในมือถือใส่ padding ปกติ) */
+.auth-form-section {
+  width: 100%;
+}
+
+/* --- Responsive for Desktop (จอคอม) --- */
+@media (min-width: 768px) {
+  
+  /* ขยายการ์ดให้กว้างขึ้น และใช้ Flexbox แบ่งครึ่ง */
+  .auth-card.login-mode {
+    max-width: 900px; /* กว้างสะใจ เต็มตา */
+    display: flex;
+    padding: 0; /* ลบ padding ของการ์ดออก (ไปใส่ข้างในแทน) */
+    overflow: hidden; /* กันภาพล้นมุมโค้ง */
+  }
+
+  /* ฝั่งซ้าย: Branding */
+  .auth-visual {
+    display: flex;
+    flex: 1; /* กินพื้นที่ 50% */
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #0d47a1 0%, #1976d2 100%); /* สีน้ำเงินเข้ม */
+    color: white;
+    padding: 40px;
+    text-align: center;
+    position: relative;
+  }
+
+  /* กราฟิกวงกลมตกแต่ง (เพื่อให้ดูมีมิติ) */
+  .visual-circle {
+    position: absolute;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+  }
+
+  /* ฝั่งขวา: ฟอร์ม */
+  .auth-form-section {
+    flex: 1; /* กินพื้นที่ 50% */
+    padding: 50px; /* ใส่ padding ให้ดูโปร่ง */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+}

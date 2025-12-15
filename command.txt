@@ -1,0 +1,11 @@
+mkdir fast-money-backend
+cd fast-money-backend
+npm init -y
+npm install express mongoose dotenv cors helmet morgan
+
+
+
+npm create vite@latest fast-money-frontend -- --template react
+cd fast-money-frontend
+npm install axios react-router-dom
+npm run dev
